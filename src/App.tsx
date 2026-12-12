@@ -8,6 +8,7 @@ import Footer from './View/Components/Footer/Footer'
 import About from './View/layout/About/About'
 import Sale from './View/layout/Sale/Sale'
 import { SaleDetail } from './View/layout/SaleDetail/SaleDetail.tsx'
+import Projects from './View/layout/Projects/Projects'
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/about" element={<About />} />
+          <Route path="/projects" element={<Projects />} />
           <Route path="/sale" element={<Sale />} />
           <Route path="/SaleDetail/:projectId" element={<SaleDetail />} />
 

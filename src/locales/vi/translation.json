@@ -21,12 +21,130 @@
         },
         "projectTemplate": "Xin chào Huy, tôi muốn thảo luận về dự án của bạn: "
     },
+    "projectsPage": {
+        "eyebrow": "Dự án đã làm",
+        "title": "Dự án",
+        "intro": "Website, ứng dụng mobile và portfolio đang chạy thật. Bấm vào dòng nào sẽ mở sản phẩm đó trong tab mới.",
+        "sections": {
+            "web": "Web",
+            "mobile": "Mobile",
+            "portfolio": "Portfolio"
+        },
+        "links": {
+            "site": "Xem",
+            "appStore": "App Store",
+            "googlePlay": "Google Play",
+            "github": "GitHub"
+        },
+        "live": "Live",
+        "newTab": "mở trong tab mới",
+        "items": [
+            {
+                "id": "thamlenhangkenh",
+                "name": "Thảm len Hàng Kênh",
+                "category": "web",
+                "kind": "Production",
+                "role": "Frontend + tích hợp CMS",
+                "year": 2025,
+                "domain": "thamlenhangkenh.com",
+                "stack": ["Next.js", "WordPress"],
+                "image": "thamlenhangkenh.webp",
+                "links": [{ "type": "site", "url": "https://thamlenhangkenh.com/" }]
+            },
+            {
+                "id": "thanhxuanglass",
+                "name": "Thanh Xuân Glass",
+                "category": "web",
+                "kind": "Production",
+                "role": "Frontend + tích hợp CMS",
+                "year": 2025,
+                "domain": "thanhxuanglass.com",
+                "stack": ["Next.js", "WordPress"],
+                "image": "thanhxuanglass.webp",
+                "links": [{ "type": "site", "url": "https://thanhxuanglass.com/" }]
+            },
+            {
+                "id": "paintandmore",
+                "name": "Paint and More",
+                "category": "web",
+                "kind": "Production",
+                "role": "Frontend + tích hợp CMS",
+                "year": 2025,
+                "domain": "paintandmore.vn",
+                "stack": ["Next.js", "WordPress"],
+                "links": [{ "type": "site", "url": "https://paintandmore.vn/" }]
+            },
+            {
+                "id": "lovers-lawn-service",
+                "name": "Lovers Lawn Service",
+                "category": "mobile",
+                "kind": "Production",
+                "role": "Mobile + Backend",
+                "year": 2026,
+                "stack": ["React Native", "Node.js"],
+                "links": [
+                    { "type": "appStore", "url": "https://apps.apple.com/vn/app/lovers-lawn-service/id6758699233?l=vi" },
+                    { "type": "googlePlay", "url": "https://play.google.com/store/apps/details?id=com.lover.lawnservice&hl=vi" }
+                ]
+            },
+            {
+                "id": "viet-plus",
+                "name": "Viet Plus",
+                "category": "mobile",
+                "kind": "Production",
+                "role": "Mobile",
+                "year": 2026,
+                "stack": ["React Native", "Redux"],
+                "links": [
+                    { "type": "appStore", "url": "https://apps.apple.com/vn/app/viet-plus/id6759652301" },
+                    { "type": "googlePlay", "url": "https://play.google.com/store/apps/details?id=com.homenest.vietplus&hl=vi" }
+                ]
+            },
+            {
+                "id": "vanthaovo",
+                "name": "Van Thao Vo",
+                "category": "portfolio",
+                "kind": "Khách hàng",
+                "role": "Dựng giao diện trên Framer",
+                "year": 2025,
+                "domain": "vanthaovo.framer.website",
+                "stack": ["Framer"],
+                "image": "vanthaovo.webp",
+                "links": [{ "type": "site", "url": "https://vanthaovo.framer.website/" }]
+            },
+            {
+                "id": "colline",
+                "name": "Colline",
+                "category": "portfolio",
+                "kind": "Khách hàng",
+                "role": "Dựng giao diện trên Framer",
+                "year": 2025,
+                "domain": "portfoliocolline.framer.website",
+                "stack": ["Framer"],
+                "image": "portfoliocolline.webp",
+                "links": [{ "type": "site", "url": "https://portfoliocolline.framer.website/" }]
+            },
+            {
+                "id": "hoanglong",
+                "name": "Tran Hoang Long",
+                "category": "portfolio",
+                "kind": "Khách hàng",
+                "role": "Dựng giao diện trên Framer",
+                "year": 2025,
+                "domain": "hoanglong.framer.website",
+                "stack": ["Framer"],
+                "image": "hoanglong.webp",
+                "links": [{ "type": "site", "url": "https://hoanglong.framer.website/" }]
+            }
+        ]
+    },
     "nav": {
         "home": "Trang chủ",
         "about": "Giới thiệu",
         "faq": "Câu hỏi",
         "contact": "Liên hệ",
-        "sale": "Bán hàng"
+        "sale": "Bán hàng",
+        "projects": "Dự án"
     },
     "lang": {
         "label": "Ngôn ngữ",
