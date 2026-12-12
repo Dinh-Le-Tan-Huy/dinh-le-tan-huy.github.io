@@ -5,6 +5,10 @@ export const HeaderNav = [
         path: "/about",
     },
     {
+        key: "projects",
+        path: "/projects",
+    },
+    {
         key: "sale",
         path: "/sale"
     }
