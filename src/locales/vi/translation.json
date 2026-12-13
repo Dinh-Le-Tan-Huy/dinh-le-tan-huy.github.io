@@ -263,28 +263,23 @@
                 "time": "06/2025 - 08/2026",
                 "des": "Full Stack · Mobile · Web · Backend · DevOps",
                 "responsibilities": [
-                    "Mobile App Ecosystem:",
-                    "Phát triển các ứng dụng di động phục vụ vận hành thực tế (Customer App, Field Worker App, Super App) với React Native & Expo.",
-                    "Tích hợp sâu các tính năng phức tạp: Thời gian thực (Socket.IO chat), định vị GPS check-in, Push Notifications, thanh toán điện tử (Helcim) và đa ngôn ngữ (i18n).",
-                    "Quản lý state nâng cao bằng Redux Toolkit và tự động hóa quy trình phát hành lên App Store & Google Play qua EAS Build.",
-                    "Backend & System Integration:",
-                    "Xây dựng hệ thống RESTful APIs ổn định bằng Node.js và Prisma ORM, tài liệu hóa API chuyên nghiệp với Swagger UI.",
-                    "Tự động hóa các tác vụ cốt lõi: Tạo hóa đơn PDF, gửi email thông báo hệ thống, và quản lý cơ sở dữ liệu.",
-                    "Web Solutions & Modern UI:",
-                    "Phát triển các website doanh nghiệp đa ngôn ngữ hiệu năng cao sử dụng Next.js (App Router) kết hợp Headless WordPress CMS qua GraphQL API.",
-                    "Tối ưu hóa SEO toàn diện (Dynamic Metadata, JSON-LD Schema.org, OpenGraph) và nâng cao trải nghiệm người dùng với UI 3D tương tác (@splinetool/react-spline).",
-                    "Process & Collaboration:",
-                    "Vận hành hiệu quả theo mô hình Agile/Scrum, phối hợp nhóm chặt chẽ (đội mô hình từ 4–8 thành viên), quản lý task và luồng công việc mượt mà qua Jira và Trello."
+                    "Mobile & State: Phát triển ứng dụng iOS/Android với React Native, Expo; quản lý luồng đặt lịch, giỏ hàng và state qua Redux Toolkit (18 slices), RTK Query, redux-persist.",
+                    "Thanh toán & GPS: Tích hợp Helcim (WebView/JS Bridge/Socket.IO), Stripe; check-in GPS và bản đồ offline buffering (MapLibre, expo-location) giúp giảm hao pin và chi phí API.",
+                    "Real-time Chat & Push: Nhắn tin 1-1 kèm offline queue (Socket.IO); push notification đa ngôn ngữ (expo-notifications, i18next), tăng 20% DAU.",
+                    "Backend & Cloud: Xây dựng 21+ RESTful API (Node.js, TypeScript, Prisma, PostgreSQL, JWT, Zod, Swagger); upload AWS S3 Presigned URL; horizontal scaling với Redis (@socket.io/redis-adapter), Docker; CI/CD qua GitHub Actions, EAS Build.",
+                    "Web, Headless CMS & 3D: Website đa ngôn ngữ với Next.js 16, CSS Modules, Framer Motion, mô hình 3D (@splinetool/react-spline); WordPress (WPGraphQL) + Next.js ISR (on-demand revalidation); email tự động qua Nodemailer v8.",
+                    "SEO & Tracking: Dynamic Routing kèm 14 rule 301 redirect giữ thứ hạng SEO; generateMetadata, JSON-LD Schema.org, Google Tag Manager."
                 ]
             },
             {
                 "id": "proj_choixanh_04",
-                "title": "Choi Xanh Media",
-                "time": "Tháng 11/2024 - Tháng 5/2025",
-                "des": "Lập trình viên Mobile · Full Stack",
+                "title": "Công ty Truyền thông Chồi Xanh (Choi Xanh Media)",
+                "time": "11/2024 – 05/2025",
+                "des": "Mobile & Full-stack Developer",
                 "responsibilities": [
-                    "► Home Food — Ứng dụng Giao đồ ăn | Nhóm: 3 người | 11/2024 – 05/2025",
-                    "Phát triển ứng dụng Food Delivery Full-stack (Flutter & Java Spring Boot), tích hợp xác thực Firebase, bản đồ Mapbox, hệ thống RESTful API đóng gói bằng Docker và tự động hóa quy trình CI/CD qua Codemagic và GitHub Actions."
+                    "Mobile (Flutter): App giao đồ ăn bằng Flutter, Dart (Service Layer, AutoRoute, Flutter Animations, tối ưu ảnh với ImageKit).",
+                    "Backend, Auth & Maps: RESTful API với Java Spring Boot, Docker; xác thực Firebase Auth (Social Login, Email OTP); định vị giao hàng qua Mapbox API.",
+                    "Quy trình & CI/CD: Agile/Scrum (Jira); tự động build/release qua Codemagic, GitHub Actions."
                 ]
             }
         ],
