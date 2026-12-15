@@ -170,7 +170,7 @@
         },
         "titles": {
             "academicBackground": "Nền tảng Học vấn",
-            "technicalSkills": "",
+            "technicalSkills": "Kỹ năng Chuyên môn",
             "professionalHistory": "Kinh nghiệm Làm việc",
             "coursesAndLanguages": "Khóa học & Ngoại ngữ",
             "honorsAndRecognition": "Danh hiệu & Giải thưởng",
@@ -351,6 +351,43 @@
         ]
     },
     "homePage": {
+        "eyebrow": "TP. Hồ Chí Minh · Sẵn sàng hợp tác",
+        "headlineLead": "Huy Lê.",
+        "headlineMuted": "Xây dựng sản phẩm web và mobile gọn gàng, chạy ổn định.",
+        "ctaProjects": "Xem dự án",
+        "ctaContact": "Liên hệ",
+        "featuredTitle": "Dự án tiêu biểu",
+        "featuredSubtitle": "Một vài sản phẩm web và portfolio đang chạy thực tế.",
+        "viewAllProjects": "Xem tất cả dự án",
+        "featuredIds": [
+            "thamlenhangkenh",
+            "thanhxuanglass",
+            "colline"
+        ],
+        "capabilitiesTitle": "Chuyên môn chính",
+        "capabilities": [
+            {
+                "id": "cap-web",
+                "title": "Web",
+                "description": "Website doanh nghiệp đa ngôn ngữ với Next.js, Headless WordPress, ISR và tối ưu SEO kỹ thuật.",
+                "stack": "Next.js · TypeScript · WordPress · SEO"
+            },
+            {
+                "id": "cap-mobile",
+                "title": "Mobile",
+                "description": "Ứng dụng iOS/Android đa nền tảng có chat thời gian thực, bản đồ GPS offline và thanh toán.",
+                "stack": "React Native · Expo · Flutter · Redux Toolkit"
+            },
+            {
+                "id": "cap-backend",
+                "title": "Backend & Cloud",
+                "description": "Thiết kế RESTful API, scale thời gian thực với Redis, AWS S3, Docker và quy trình CI/CD tự động.",
+                "stack": "Node.js · PostgreSQL · Prisma · Redis · Docker"
+            }
+        ],
+        "closingTitle": "Bạn đang có dự án cần triển khai?",
+        "closingSubtitle": "Sẵn sàng cho vị trí toàn thời gian hoặc các dự án freelance phù hợp.",
+        "closingAbout": "Xem hồ sơ chi tiết",
         "statusBadge": "Sẵn sàng cho các cơ hội mới",
         "greeting1": "Xin chào, tôi là ",
         "greeting2": ",",
@@ -373,6 +410,7 @@
         "titles": {
             "academicBackground": "",
             "technicalSkills": "",
+            "experience": "",
             "desc_experience": "Là một Lập trình viên Full Stack và Mobile, tôi chuyên cung cấp dịch vụ thiết kế website chuyên nghiệp và phát triển ứng dụng di động đa nền tảng. Tôi cam kết mang đến các giải pháp công nghệ với hiệu năng cao, giao diện UI/UX đẹp mắt, giúp doanh nghiệp của bạn tối ưu hóa trải nghiệm người dùng và gia tăng tỷ lệ chuyển đổi.",
             "frequentlyAsked": ""
         },

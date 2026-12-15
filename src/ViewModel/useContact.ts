@@ -3,7 +3,7 @@ import type { AppDispatch, RootState } from "../Model/Redux/store"
 import type { ContactState } from "../Model/Redux/Contact/Contact.Type";
 import { updateField } from "../Model/Redux/Contact/Contact.Slice";
 import { sendContactEmail } from "../Model/Redux/Contact/Contact.Thunk";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { z } from "zod";
 
 const contactSchema = z.object({
@@ -49,9 +49,9 @@ export const useContact = () => {
     }
 
     // Hàm update data (gửi action lên Redux)
-    const handleChangeField = (field: keyof ContactState, value: string) => {
+    const handleChangeField = useCallback((field: keyof ContactState, value: string) => {
         dispatch(updateField({ field, value }));
-    };
+    }, [dispatch]);
 
     const handleSend = async () => {
         setSubmitted(true);

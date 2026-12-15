@@ -1,31 +1,19 @@
 import { type CSSProperties } from 'react';
-
-// Refined Slate tokens (light-mode)
-const t = {
-    ink: 'oklch(14% 0.015 260)',
-    inkMid: 'oklch(42% 0.012 255)',
-    inkMuted: 'oklch(66% 0.008 255)',
-    paperCard: 'oklch(100% 0 0)',
-    accent: 'oklch(52% 0.18 265)',
-    accentLight: 'oklch(52% 0.18 265 / 0.08)',
-    accentMid: 'oklch(52% 0.18 265 / 0.20)',
-    rule: 'oklch(90% 0.01 250)',
-    shadow: '0 2px 12px oklch(0% 0 0 / 0.06)',
-    fontSans: "'Inter', system-ui, -apple-system, sans-serif",
-    fontMono: "'ui-monospace', 'Cascadia Code', Consolas, monospace",
-};
+import { t } from '../../DesignSystem/token';
+import { spacing } from '../../DesignSystem/Spacing';
+import { radius } from '../../DesignSystem/Radius';
 
 export const CardInfoStyle = {
     wrapper: {
         display: 'flex',
         flexDirection: 'column',
-        gap: '0',
+        gap: spacing.none,
         width: '100%',
     } as CSSProperties,
 
     timelineItem: {
         display: 'flex',
-        gap: '16px',
+        gap: spacing.md,
         position: 'relative',
     } as CSSProperties,
 
@@ -33,18 +21,17 @@ export const CardInfoStyle = {
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        width: '32px',
+        width: '28px',
         flexShrink: 0,
     } as CSSProperties,
 
     dot: {
-        width: '10px',
-        height: '10px',
-        borderRadius: '50%',
-        backgroundColor: t.accent,
-        // No glow — solid accent dot only
-        border: `2px solid ${t.accentMid}`,
-        marginTop: '20px',
+        width: '9px',
+        height: '9px',
+        borderRadius: radius.circle,
+        backgroundColor: t.ink,
+        border: `2px solid ${t.rule}`,
+        marginTop: '22px',
         flexShrink: 0,
         zIndex: 1,
     } as CSSProperties,
@@ -65,45 +52,50 @@ export const CardInfoStyle = {
         flexDirection: 'column',
         alignItems: 'flex-start',
         textAlign: 'left',
-        gap: '5px',
-        padding: '14px 18px',
-        borderRadius: '8px',
-        backgroundColor: t.paperCard,
+        gap: '6px',
+        paddingTop: spacing.md,
+        paddingBottom: spacing.md,
+        paddingLeft: '20px',
+        paddingRight: '20px',
+        borderRadius: radius.card,
+        backgroundColor: t.paperSubtle,
         border: `1px solid ${t.rule}`,
-        boxShadow: t.shadow,
-        transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
+        transition: 'border-color 0.2s ease',
     } as CSSProperties,
 
     yearBadge: {
         display: 'inline-flex',
         alignItems: 'center',
         gap: '6px',
-        padding: '2px 8px',
-        backgroundColor: t.accentLight,
-        border: `1px solid ${t.accentMid}`,
-        borderRadius: '4px',
-        color: t.accent,
-        letterSpacing: '0.06em',
+        paddingTop: '2px',
+        paddingBottom: '2px',
+        paddingLeft: '10px',
+        paddingRight: '10px',
+        backgroundColor: t.paperCard,
+        border: `1px solid ${t.rule}`,
+        borderRadius: radius.pill,
+        color: t.inkMid,
+        letterSpacing: '0.04em',
         width: 'fit-content',
-        marginBottom: '4px',
-        fontSize: '11px',
-        fontWeight: 700,
+        marginBottom: spacing.xs,
+        fontSize: '12px',
+        fontWeight: 500,
         fontFamily: t.fontMono,
     } as CSSProperties,
 
     schoolTitle: {
-        fontSize: 'clamp(13px, 1.8vw, 15px)',
-        fontWeight: 700,
-        margin: 0,
+        fontSize: 'clamp(14px, 1.8vw, 16px)',
+        fontWeight: 600,
+        margin: spacing.none,
         color: t.ink,
         fontFamily: t.fontSans,
     } as CSSProperties,
 
     degreeText: {
         color: t.inkMid,
-        margin: 0,
-        fontSize: '12.5px',
+        margin: spacing.none,
+        fontSize: '13.5px',
         fontFamily: t.fontSans,
-        lineHeight: 1.5,
+        lineHeight: 1.55,
     } as CSSProperties,
 };

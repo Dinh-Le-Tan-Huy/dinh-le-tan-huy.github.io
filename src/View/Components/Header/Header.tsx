@@ -5,6 +5,8 @@ import { DotGrid } from "../Dot";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { HeaderNav } from "./HeaderData";
 import { useTranslation } from "react-i18next";
+import { t as themeTokens } from "../../DesignSystem/token";
+import { useMediaQuery } from "../../../ViewModel/useMediaQuery";
 
 const LANGUAGES = [
     { code: "en", flag: "🇺🇸", label: "English" },
@@ -21,6 +23,7 @@ const GlobeIcon = () => (
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
+        aria-hidden="true"
     >
         <circle cx="12" cy="12" r="10" />
         <line x1="2" y1="12" x2="22" y2="12" />
@@ -38,6 +41,7 @@ const ChevronIcon = ({ open }: { open: boolean }) => (
         strokeWidth="2.5"
         strokeLinecap="round"
         strokeLinejoin="round"
+        aria-hidden="true"
         style={{
             transition: "transform 0.25s ease",
             transform: open ? "rotate(180deg)" : "rotate(0deg)",
@@ -57,39 +61,30 @@ const CheckIcon = () => (
         strokeWidth="2.5"
         strokeLinecap="round"
         strokeLinejoin="round"
+        aria-hidden="true"
     >
         <polyline points="20 6 9 17 4 12" />
     </svg>
 );
 
-const useIsMobile = () => {
-    const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
-    useEffect(() => {
-        const handleResize = () => setIsMobile(window.innerWidth <= 768);
-        window.addEventListener("resize", handleResize);
-        return () => window.removeEventListener("resize", handleResize);
-    }, []);
-    return isMobile;
-};
-
 const Header = () => {
     const { t, i18n } = useTranslation();
-    const isMobile = useIsMobile();
+    const isMobile = useMediaQuery("(max-width: 768px)");
     const location = useLocation();
     const navigate = useNavigate();
     const [open, setOpen] = useState(false);
     const [gridHover, setGridHover] = useState(false);
     const [langOpen, setLangOpen] = useState(false);
     const [langHover, setLangHover] = useState<string | null>(null);
+    const [hoveredNav, setHoveredNav] = useState<string | null>(null);
+    const [contactHover, setContactHover] = useState(false);
     const langRef = useRef<HTMLDivElement>(null);
 
-    // Compute the FAQ path for the current page
-    const faqPath = location.pathname === "/about" ? "/about#FAQ" : "/#FAQ";
+    const faqPath = "/about#FAQ";
 
     const handleFaqClick = (e: React.MouseEvent) => {
         e.preventDefault();
-        const targetPath = location.pathname === "/about" ? "/about" : "/";
-        if (location.pathname === targetPath) {
+        if (location.pathname.toLowerCase() === "/about") {
             document.getElementById("FAQ")?.scrollIntoView({ behavior: "smooth" });
         } else {
             navigate(faqPath);
@@ -123,11 +118,11 @@ const Header = () => {
             layout
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
         >
-            <Link to="/" style={Headerstyle.LogoLink}>
+            <Link to="/" style={Headerstyle.LogoLink} aria-label="Home">
                 <motion.div layout style={Headerstyle.LogoContainer}>
                     <img
                         src="https://ik.imagekit.io/gw4av6kyj/New%20Folder/logo.png"
-                        alt="Logo"
+                        alt="Huy Le Logo"
                         style={Headerstyle.LogoImg}
                     />
                 </motion.div>
@@ -135,58 +130,83 @@ const Header = () => {
 
             <AnimatePresence mode="popLayout">
                 {open && (
-                    <motion.div
+                    <motion.nav
+                        aria-label="Primary navigation"
                         className="containerText"
                         layout
                         style={{
                             ...Headerstyle.ContainerText,
                             ...(isMobile ? Headerstyle.ContainerTextMobile : {})
                         }}
-                        initial={{ opacity: 0, filter: "blur(10px)", y: isMobile ? -10 : 0 }}
+                        initial={{ opacity: 0, filter: "blur(8px)", y: isMobile ? -8 : 0 }}
                         animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
-                        exit={{ opacity: 0, filter: "blur(10px)", y: isMobile ? -10 : 0 }}
-                        transition={{ duration: 0.3 }}
+                        exit={{ opacity: 0, filter: "blur(8px)", y: isMobile ? -8 : 0 }}
+                        transition={{ duration: 0.25 }}
                     >
                         <div style={{
                             ...Headerstyle.NavListWrapper,
                             ...(isMobile ? Headerstyle.NavListWrapperMobile : {})
                         }}>
-                            {HeaderNav.map((item, index) => (
-                                <Link to={item.path} key={index} style={{ textDecoration: "none" }} onClick={() => setOpen(false)}>
-                                    <span style={Headerstyle.NavLink}>
+                            {HeaderNav.map((item) => {
+                                const isCurrent = location.pathname.toLowerCase() === item.path.toLowerCase();
+                                const isHover = hoveredNav === item.key;
+                                return (
+                                    <Link
+                                        to={item.path}
+                                        key={item.key}
+                                        style={{
+                                            ...Headerstyle.NavLink,
+                                            color: isCurrent
+                                                ? themeTokens.ink
+                                                : isHover
+                                                    ? themeTokens.ink
+                                                    : themeTokens.inkMid,
+                                            fontWeight: isCurrent ? 600 : 500,
+                                        }}
+                                        onClick={() => setOpen(false)}
+                                        onMouseEnter={() => setHoveredNav(item.key)}
+                                        onMouseLeave={() => setHoveredNav(null)}
+                                    >
                                         {t(`nav.${item.key}`)}
-                                    </span>
-                                </Link>
-                            ))}
-                            {/* Dynamic FAQ link */}
-                            <a href={faqPath} style={{ textDecoration: "none" }} onClick={handleFaqClick}>
-                                <span style={Headerstyle.NavLink}>
-                                    {t("nav.faq")}
-                                </span>
+                                    </Link>
+                                );
+                            })}
+                            <a
+                                href={faqPath}
+                                style={{
+                                    ...Headerstyle.NavLink,
+                                    color: hoveredNav === "faq" ? themeTokens.ink : themeTokens.inkMid,
+                                }}
+                                onClick={handleFaqClick}
+                                onMouseEnter={() => setHoveredNav("faq")}
+                                onMouseLeave={() => setHoveredNav(null)}
+                            >
+                                {t("nav.faq")}
                             </a>
                         </div>
-                    </motion.div>
+                    </motion.nav>
                 )}
             </AnimatePresence>
 
             <motion.div layout className="dot" style={Headerstyle.ContainerButton}>
-
                 {/* ── Language Switcher ── */}
                 <div ref={langRef} style={Headerstyle.LangWrapper}>
                     <button
+                        type="button"
                         style={{
                             ...Headerstyle.LangButton,
                             ...(isMobile ? Headerstyle.LangButtonMobile : {}),
                             ...(langOpen
                                 ? {
-                                    borderColor: "rgba(0,216,255,0.35)",
-                                    backgroundColor: "rgba(0,216,255,0.08)",
-                                    color: "#00d8ff",
+                                    borderColor: themeTokens.accentMid,
+                                    backgroundColor: themeTokens.accentLight,
+                                    color: themeTokens.accent,
                                 }
                                 : {}),
                         }}
                         onClick={() => setLangOpen((v) => !v)}
                         aria-label="Switch language"
+                        aria-expanded={langOpen}
                     >
                         <GlobeIcon />
                         {!isMobile && <span>{currentLang.code.toUpperCase()}</span>}
@@ -197,9 +217,9 @@ const Header = () => {
                         {langOpen && (
                             <motion.div
                                 style={Headerstyle.LangPopup}
-                                initial={{ opacity: 0, y: -8, scale: 0.95 }}
+                                initial={{ opacity: 0, y: -8, scale: 0.96 }}
                                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                                exit={{ opacity: 0, y: -8, scale: 0.95 }}
+                                exit={{ opacity: 0, y: -8, scale: 0.96 }}
                                 transition={{ duration: 0.18, ease: "easeOut" }}
                             >
                                 <div style={Headerstyle.LangPopupHeader}>
@@ -211,14 +231,15 @@ const Header = () => {
                                     return (
                                         <button
                                             key={lang.code}
+                                            type="button"
                                             style={{
                                                 ...(isActive
                                                     ? Headerstyle.LangOptionActive
                                                     : Headerstyle.LangOption),
                                                 ...(isHovered && !isActive
                                                     ? {
-                                                        backgroundColor: "rgba(255,255,255,0.05)",
-                                                        color: "#e8edf5",
+                                                        backgroundColor: themeTokens.paperSubtle,
+                                                        color: themeTokens.ink,
                                                     }
                                                     : {}),
                                             }}
@@ -242,19 +263,26 @@ const Header = () => {
                     </AnimatePresence>
                 </div>
 
-                {/* ── Contact Button ── */}
-                <button style={{
-                    ...Headerstyle.ButtonContact,
-                    ...(isMobile ? Headerstyle.ButtonContactMobile : {})
-                }}>
-                    <Link to="/contact" style={Headerstyle.ButtonContactLink}>
-                        <span>{t("nav.contact")}</span>
-                    </Link>
-                </button>
+                {/* ── Contact Pill Link ── */}
+                <Link
+                    to="/contact"
+                    style={{
+                        ...Headerstyle.ButtonContact,
+                        ...(isMobile ? Headerstyle.ButtonContactMobile : {}),
+                        backgroundColor: contactHover ? themeTokens.inkSoft : themeTokens.ink,
+                    }}
+                    onMouseEnter={() => setContactHover(true)}
+                    onMouseLeave={() => setContactHover(false)}
+                >
+                    {t("nav.contact")}
+                </Link>
 
                 {/* ── Dot Grid Toggle ── */}
                 <button
+                    type="button"
                     className="buttonDot"
+                    aria-label="Toggle navigation menu"
+                    aria-expanded={open}
                     style={Headerstyle.ButtonDot}
                     onClick={() => setOpen(!open)}
                     onMouseEnter={() => setGridHover(true)}

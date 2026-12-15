@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { styles } from "./ChatBubbleItemTyle";
 
 interface ChatBubbleItemProps {
@@ -8,33 +9,24 @@ interface ChatBubbleItemProps {
 }
 
 const ChatBubbleItem = ({ question, answer, isOpen, onToggle }: ChatBubbleItemProps) => {
+    const [isHovered, setIsHovered] = useState(false);
 
     return (
         <div style={styles.container}>
-            {/* Question button */}
             <button
+                type="button"
+                aria-expanded={isOpen}
                 onClick={onToggle}
-                style={{
-                    ...styles.questionButton,
-                    borderColor: isOpen ? 'oklch(52% 0.18 265 / 0.30)' : undefined,
-                }}
-                onMouseEnter={e => {
-                    e.currentTarget.style.backgroundColor = 'oklch(96.5% 0.008 250)';
-                    e.currentTarget.style.borderColor = 'oklch(52% 0.18 265 / 0.25)';
-                }}
-                onMouseLeave={e => {
-                    e.currentTarget.style.backgroundColor = 'oklch(100% 0 0)';
-                    e.currentTarget.style.borderColor = isOpen ? 'oklch(52% 0.18 265 / 0.30)' : 'oklch(90% 0.01 250)';
-                }}
+                style={styles.questionButton(isOpen, isHovered)}
+                onMouseEnter={() => setIsHovered(true)}
+                onMouseLeave={() => setIsHovered(false)}
             >
                 <span>{question}</span>
-                {/* + icon rotates to × when open */}
-                <span style={styles.iconWrapper(isOpen)}>
+                <span style={styles.iconWrapper(isOpen)} aria-hidden="true">
                     +
                 </span>
             </button>
 
-            {/* Answer bubble — always rendered for CSS animation */}
             <div style={styles.answerWrapper(isOpen)}>
                 <div style={styles.answerBubble}>
                     {answer}

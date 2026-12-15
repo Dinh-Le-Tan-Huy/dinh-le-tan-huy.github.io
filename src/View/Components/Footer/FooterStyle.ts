@@ -1,87 +1,99 @@
-import type { CSSProperties } from "react";
-import { Colors } from "../../DesignSystem/Colors";
+import type { CSSProperties } from 'react';
+import { spacing } from '../../DesignSystem/Spacing';
+import { typography } from '../../DesignSystem/Typography';
+import { t } from '../../DesignSystem/token';
 
-export const styles: Record<string, CSSProperties> = {
+export const styles = {
     footer: {
-        backgroundColor: Colors.navyMid,
-        borderTop: `1px solid ${Colors.glassBorder}`,
-        padding: 'clamp(40px, 6vw, 60px) clamp(20px, 6vw, 80px) clamp(20px, 4vw, 30px)',
+        backgroundColor: t.paperSubtle,
+        borderTop: `1px solid ${t.rule}`,
         width: '100%',
-    },
+    } as CSSProperties,
 
-    topRow: {
+    inner: {
+        maxWidth: t.containerMax,
+        width: '100%',
+        marginLeft: 'auto',
+        marginRight: 'auto',
+        paddingTop: spacing.xxl,
+        paddingBottom: spacing.xl,
+        paddingLeft: 'clamp(20px, 5vw, 40px)',
+        paddingRight: 'clamp(20px, 5vw, 40px)',
+        boxSizing: 'border-box',
+    } as CSSProperties,
+
+    topRow: (isMobile: boolean): CSSProperties => ({
         display: 'flex',
-        justifyContent: 'space-around',
-        alignItems: 'flex-end',
+        flexDirection: isMobile ? 'column' : 'row',
+        justifyContent: isMobile ? 'flex-start' : 'space-between',
+        alignItems: isMobile ? 'flex-start' : 'flex-end',
         flexWrap: 'wrap',
-        gap: '40px',
-        paddingBottom: '40px',
-    },
+        rowGap: spacing.lg,
+        columnGap: spacing.xl,
+        paddingBottom: spacing.xl,
+    }),
 
-    topRowMobile: {
+    brandGroup: {
         display: 'flex',
         flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: '24px',
-        paddingBottom: '30px',
-    },
+        gap: spacing.xs,
+    } as CSSProperties,
 
     name: {
-        fontSize: 'clamp(28px, 6vw, 72px)',
-        fontWeight: 800,
-        color: Colors.textPrimary,
-        margin: 0,
-        lineHeight: 1.1,
-        letterSpacing: '-1px',
-        textAlign: 'center',
-    },
+        fontFamily: t.fontSans,
+        fontSize: 'clamp(22px, 3vw, 28px)',
+        fontWeight: 600,
+        fontStyle: 'normal',
+        color: t.ink,
+        margin: spacing.none,
+        lineHeight: 1.15,
+        letterSpacing: '-0.02em',
+    } as CSSProperties,
 
-    linkList: {
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '10px',
-        alignItems: 'flex-start',
-    },
+    role: {
+        ...typography.body2,
+        fontWeight: 400,
+        color: t.inkMid,
+        margin: spacing.none,
+    } as CSSProperties,
 
-    linkListMobile: {
+    linkList: (isMobile: boolean): CSSProperties => ({
         display: 'flex',
         flexDirection: 'row',
         flexWrap: 'wrap',
-        justifyContent: 'center',
-        gap: '20px',
+        justifyContent: isMobile ? 'flex-start' : 'flex-end',
+        rowGap: spacing.sm,
+        columnGap: spacing.lg,
         alignItems: 'center',
-    },
+    }),
 
-    link: {
-        color: Colors.textSecondary,
+    link: (hovered: boolean): CSSProperties => ({
+        ...typography.body2,
+        color: hovered ? t.ink : t.inkMid,
         textDecoration: 'none',
-        fontSize: '15px',
-        fontWeight: 400,
+        fontWeight: 500,
         transition: 'color 0.2s ease',
-    },
+    }),
 
     divider: {
         border: 'none',
-        borderTop: `1px solid ${Colors.glassBorder}`,
-        margin: 0,
-    },
+        borderTop: `1px solid ${t.rule}`,
+        margin: spacing.none,
+    } as CSSProperties,
 
     bottomRow: {
-        paddingTop: '20px',
+        paddingTop: spacing.lg,
         display: 'flex',
-        justifyContent: 'flex-start',
-    },
-
-    bottomRowMobile: {
-        paddingTop: '20px',
-        display: 'flex',
-        justifyContent: 'center',
-    },
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        flexWrap: 'wrap',
+        gap: spacing.sm,
+    } as CSSProperties,
 
     copyright: {
-        fontSize: '13px',
-        color: Colors.textMuted,
-        margin: 0,
-    },
+        ...typography.caption,
+        fontWeight: 400,
+        color: t.inkMuted,
+        margin: spacing.none,
+    } as CSSProperties,
 };

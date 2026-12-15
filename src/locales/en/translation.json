@@ -35,12 +35,12 @@
             "faq": "FAQ"
         },
         "titles": {
-            "academicBackground": "",
-            "technicalSkills": "",
-            "professionalHistory": "",
-            "coursesAndLanguages": "",
-            "honorsAndRecognition": "",
-            "frequentlyAskedQuestions": ""
+            "academicBackground": "Academic Background",
+            "technicalSkills": "Technical Skills",
+            "professionalHistory": "Professional History",
+            "coursesAndLanguages": "Courses & Languages",
+            "honorsAndRecognition": "Honors & Recognition",
+            "frequentlyAskedQuestions": "Frequently Asked Questions"
         },
         "skillsData": [
             {
@@ -214,38 +214,6 @@
                 "question": "Do you offer post-launch maintenance and support?",
                 "answer": "Absolutely. After the handover, we provide a committed maintenance period to resolve any technical issues, ensure server stability, and support your team in running the application smoothly."
             }
-        ],
-        "projectsData": [
-            {
-                "id": "proj_homenest_01",
-                "title": "HomeNest Software",
-                "time": "06/2025 - 08/2026",
-                "des": "Full Stack · Mobile · Web · Backend · DevOps",
-                "responsibilities": [
-                    "Mobile App Ecosystem:",
-                    "Developed production-grade mobile applications (Customer App, Field Worker App, Super App) using React Native & Expo.",
-                    "Integrated advanced complex features: Real-time chat (Socket.IO), GPS check-in & location tracking, Push Notifications, digital payment gateways (Helcim), and multi-language support (i18n).",
-                    "Managed complex application state with Redux Toolkit and automated deployment pipelines to App Store & Google Play via EAS Build.",
-                    "Backend & System Integration:",
-                    "Built robust RESTful APIs using Node.js and Prisma ORM, professionally documented with Swagger UI.",
-                    "Automated core business workflows: PDF invoice generation, automated transactional email alerts, and database management.",
-                    "Web Solutions & Modern UI:",
-                    "Engineered high-performance multilingual corporate websites using Next.js (App Router) integrated with Headless WordPress CMS via GraphQL API.",
-                    "Optimized comprehensive SEO (Dynamic Metadata, JSON-LD Schema.org, OpenGraph) and elevated user engagement with interactive 3D UI elements (@splinetool/react-spline).",
-                    "Process & Collaboration:",
-                    "Operated efficiently within Agile/Scrum frameworks in cross-functional teams (4–8 members), maintaining seamless task tracking and workflows via Jira and Trello."
-                ]
-            },
-            {
-                "id": "proj_choixanh_04",
-                "title": "Choi Xanh Media",
-                "time": "Nov 2024 - May 2025",
-                "des": "Mobile Developer · Full Stack",
-                "responsibilities": [
-                    "► Home Food — Food Delivery App | Team size: 3 | 11/2024 – 05/2025",
-                    "Engineered a full-stack Food Delivery app using Flutter and Java Spring Boot, features secure Firebase auth, Mapbox location services, Dockerized backend APIs, and automated Codemagic/GitHub Actions CI/CD pipelines."
-                ]
-            }
         ]
     },
     "projectsPage": {
@@ -383,6 +351,43 @@
         "hr_q1": "Are you available for freelance projects?"
     },
     "homePage": {
+        "eyebrow": "Ho Chi Minh City · Available for work",
+        "headlineLead": "Huy Le.",
+        "headlineMuted": "Full-stack web and mobile products built to ship cleanly.",
+        "ctaProjects": "View projects",
+        "ctaContact": "Get in touch",
+        "featuredTitle": "Selected work",
+        "featuredSubtitle": "Live products built for companies and clients.",
+        "viewAllProjects": "All projects",
+        "featuredIds": [
+            "thamlenhangkenh",
+            "thanhxuanglass",
+            "colline"
+        ],
+        "capabilitiesTitle": "What I build",
+        "capabilities": [
+            {
+                "id": "cap-web",
+                "title": "Web",
+                "description": "Multilingual corporate sites and storefronts with Next.js, Headless WordPress, ISR, and technical SEO.",
+                "stack": "Next.js · TypeScript · WordPress · SEO"
+            },
+            {
+                "id": "cap-mobile",
+                "title": "Mobile",
+                "description": "Cross-platform iOS and Android apps with real-time chat, offline GPS, and in-app payments.",
+                "stack": "React Native · Expo · Flutter · Redux Toolkit"
+            },
+            {
+                "id": "cap-backend",
+                "title": "Backend & Cloud",
+                "description": "RESTful APIs, real-time scaling with Redis, S3 uploads, Docker, and automated CI/CD pipelines.",
+                "stack": "Node.js · PostgreSQL · Prisma · Redis · Docker"
+            }
+        ],
+        "closingTitle": "Have a product in mind?",
+        "closingSubtitle": "Available for full-time roles and selected freelance projects.",
+        "closingAbout": "Read full profile",
         "statusBadge": "Available for new opportunities",
         "greeting1": "Hi, I'm ",
         "greeting2": ",",
@@ -548,12 +553,6 @@
         "greeting1": "Hi, I'm ",
         "greeting2": ",",
         "greeting3": "a specialist in ",
-        "typewriter": [
-            "Premium Real Estate Brokerage",
-            "Investment & Legal Advisory",
-            "Asset Management & Leasing",
-            "Real Estate Project Development"
-        ],
         "typewriter": [
             "Premium Real Estate Brokerage",
             "Investment & Legal Advisory",
