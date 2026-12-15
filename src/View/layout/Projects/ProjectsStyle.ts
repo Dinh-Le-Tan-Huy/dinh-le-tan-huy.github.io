@@ -2,20 +2,20 @@ import type { CSSProperties } from 'react';
 import { spacing } from '../../DesignSystem/Spacing';
 import { radius } from '../../DesignSystem/Radius';
 import { typography } from '../../DesignSystem/Typography';
-import { tokens } from '../About/AboutStyle';
-
-export { tokens };
+import { t } from '../../DesignSystem/token';
 
 export const styles = {
     page: {
-        maxWidth: '960px',
+        maxWidth: t.containerMax,
         width: '100%',
-        margin: '0 auto',
+        marginLeft: 'auto',
+        marginRight: 'auto',
         paddingTop: 'clamp(112px, 12vw, 152px)',
-        paddingInline: 'clamp(20px, 5vw, 40px)',
+        paddingLeft: 'clamp(20px, 5vw, 40px)',
+        paddingRight: 'clamp(20px, 5vw, 40px)',
         paddingBottom: spacing.bottom,
-        color: tokens.inkMid,
-        fontFamily: tokens.fontSans,
+        color: t.inkMid,
+        fontFamily: t.fontSans,
         boxSizing: 'border-box',
     } as CSSProperties,
 
@@ -27,37 +27,36 @@ export const styles = {
         columnGap: spacing.md,
         margin: spacing.none,
         marginBottom: spacing.lg,
-        fontFamily: tokens.fontMono,
+        fontFamily: t.fontMono,
         fontSize: '13px',
         letterSpacing: '0.02em',
-        color: tokens.inkMuted,
+        color: t.inkMuted,
     } as CSSProperties,
 
     metaLive: {
         display: 'inline-flex',
         alignItems: 'center',
         gap: spacing.sm,
-        color: tokens.ink,
+        color: t.ink,
     } as CSSProperties,
 
     liveDot: {
-        width: '7px',
-        height: '7px',
+        width: '8px',
+        height: '8px',
         borderRadius: radius.circle,
-        backgroundColor: tokens.accent,
-        boxShadow: `0 0 0 3px ${tokens.accentLight}`,
+        backgroundColor: t.success,
         flex: 'none',
     } as CSSProperties,
 
     title: {
         margin: spacing.none,
-        fontFamily: tokens.fontSans,
-        fontSize: 'clamp(40px, 6vw, 56px)',
-        fontWeight: 500,
+        fontFamily: t.fontSans,
+        fontSize: 'clamp(36px, 5.4vw, 56px)',
+        fontWeight: 600,
         fontStyle: 'normal',
-        lineHeight: 1.05,
-        letterSpacing: '-0.02em',
-        color: tokens.ink,
+        lineHeight: 1.08,
+        letterSpacing: '-0.03em',
+        color: t.ink,
         overflowWrap: 'anywhere',
         minWidth: 0,
     } as CSSProperties,
@@ -69,8 +68,8 @@ export const styles = {
         margin: spacing.none,
         marginTop: spacing.md,
         fontSize: '17px',
-        lineHeight: 1.6,
-        color: tokens.inkMid,
+        lineHeight: 1.65,
+        color: t.inkMid,
     } as CSSProperties,
 
     section: {
@@ -82,28 +81,28 @@ export const styles = {
         gridTemplateColumns: isMobile ? '3rem minmax(0, 1fr) auto' : '4rem minmax(0, 1fr) auto',
         alignItems: 'baseline',
         paddingBottom: '12px',
-        borderBottom: `1px solid ${tokens.ink}`,
+        borderBottom: `1px solid ${t.rule}`,
     }),
 
     sectionIndex: {
-        fontFamily: tokens.fontMono,
+        fontFamily: t.fontMono,
         fontSize: '13px',
-        color: tokens.inkMuted,
+        color: t.inkMuted,
     } as CSSProperties,
 
     sectionTitle: {
         ...typography.heading1,
         margin: spacing.none,
-        fontWeight: 500,
+        fontWeight: 600,
         fontStyle: 'normal',
-        letterSpacing: '-0.01em',
-        color: tokens.ink,
+        letterSpacing: '-0.015em',
+        color: t.ink,
     } as CSSProperties,
 
     sectionCount: {
-        fontFamily: tokens.fontMono,
+        fontFamily: t.fontMono,
         fontSize: '13px',
-        color: tokens.inkMuted,
+        color: t.inkMuted,
     } as CSSProperties,
 
     list: {
@@ -127,20 +126,21 @@ export const styles = {
         paddingTop: spacing.md,
         paddingBottom: spacing.md,
         paddingRight: isMobile ? spacing.none : spacing.sm,
-        paddingLeft: spacing.none,
-        borderBottom: `1px solid ${tokens.rule}`,
+        paddingLeft: isMobile ? spacing.none : spacing.sm,
+        borderRadius: isMobile ? '0px' : radius.item,
+        borderBottom: `1px solid ${t.rule}`,
         color: 'inherit',
         textDecoration: 'none',
         cursor: isClickable ? 'pointer' : 'default',
-        backgroundColor: isHovered ? tokens.paperSubtle : 'transparent',
+        backgroundColor: isHovered ? t.paperSubtle : 'transparent',
         transition: 'background-color 180ms ease-out',
     }),
 
     year: {
         paddingLeft: '2px',
-        fontFamily: tokens.fontMono,
+        fontFamily: t.fontMono,
         fontSize: '13px',
-        color: tokens.inkMuted,
+        color: t.inkMuted,
     } as CSSProperties,
 
     thumb: {
@@ -151,12 +151,12 @@ export const styles = {
         width: '64px',
         aspectRatio: '16 / 10',
         overflow: 'hidden',
-        border: `1px solid ${tokens.rule}`,
+        border: `1px solid ${t.rule}`,
         borderRadius: radius.miniImage,
-        backgroundColor: tokens.paperSubtle,
-        fontFamily: tokens.fontMono,
+        backgroundColor: t.paperSubtle,
+        fontFamily: t.fontMono,
         fontSize: '13px',
-        color: tokens.inkMuted,
+        color: t.inkMuted,
     } as CSSProperties,
 
     thumbImg: {
@@ -185,16 +185,16 @@ export const styles = {
     name: (isMobile: boolean): CSSProperties => ({
         ...typography.heading3,
         fontSize: isMobile ? '17px' : '19px',
-        fontWeight: 500,
+        fontWeight: 600,
         lineHeight: 1.3,
-        color: tokens.ink,
+        color: t.ink,
         whiteSpace: isMobile ? 'normal' : 'nowrap',
     }),
 
     domain: {
-        fontFamily: tokens.fontMono,
+        fontFamily: t.fontMono,
         fontSize: '13px',
-        color: tokens.inkMuted,
+        color: t.inkMuted,
         overflowWrap: 'anywhere',
     } as CSSProperties,
 
@@ -203,17 +203,17 @@ export const styles = {
         fontWeight: 400,
         display: 'block',
         marginTop: spacing.xs,
-        color: tokens.inkMuted,
+        color: t.inkMuted,
     } as CSSProperties,
 
     subKind: {
-        color: tokens.inkMid,
+        color: t.inkMid,
     } as CSSProperties,
 
     stack: {
-        fontFamily: tokens.fontMono,
+        fontFamily: t.fontMono,
         fontSize: '13px',
-        color: tokens.inkMid,
+        color: t.inkMid,
         whiteSpace: 'nowrap',
         overflow: 'hidden',
         textOverflow: 'ellipsis',
@@ -237,13 +237,13 @@ export const styles = {
         gap: '6px',
         minWidth: isMobile ? '32px' : undefined,
         minHeight: isMobile ? '32px' : undefined,
-        color: tokens.ink,
+        color: t.ink,
         whiteSpace: 'nowrap',
     }),
 
     arrow: (isActive: boolean, reduceMotion: boolean): CSSProperties => ({
         display: 'inline-block',
-        color: isActive ? tokens.accent : 'inherit',
+        color: isActive ? t.accent : 'inherit',
         transform: isActive && !reduceMotion ? 'translate(2px, -2px)' : 'none',
         transition: reduceMotion
             ? 'none'
@@ -260,14 +260,14 @@ export const styles = {
         minHeight: '36px',
         paddingLeft: spacing.md,
         paddingRight: spacing.md,
-        border: `1px solid ${isHovered ? tokens.accentMid : tokens.rule}`,
+        border: `1px solid ${isHovered ? t.accentMid : t.rule}`,
         borderRadius: radius.pill,
-        backgroundColor: tokens.paper,
+        backgroundColor: isHovered ? t.paperCard : t.paper,
         fontSize: '13px',
-        color: isHovered ? tokens.accent : tokens.ink,
+        color: isHovered ? t.accent : t.ink,
         textDecoration: 'none',
         whiteSpace: 'nowrap',
-        transition: 'border-color 180ms ease-out, color 180ms ease-out',
+        transition: 'border-color 180ms ease-out, color 180ms ease-out, background-color 180ms ease-out',
     }),
 
     previewContainer: {
@@ -286,10 +286,10 @@ export const styles = {
         aspectRatio: '16 / 10',
         margin: spacing.none,
         overflow: 'hidden',
-        border: `1px solid ${tokens.rule}`,
-        borderRadius: radius.miniImage,
-        backgroundColor: tokens.paperSubtle,
-        boxShadow: tokens.shadow,
+        border: `1px solid ${t.rule}`,
+        borderRadius: radius.card,
+        backgroundColor: t.paperCard,
+        boxShadow: t.shadowLg,
     } as CSSProperties,
 
     previewImg: {
@@ -300,4 +300,3 @@ export const styles = {
         objectPosition: 'top center',
     } as CSSProperties,
 };
-

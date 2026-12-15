@@ -9,10 +9,11 @@ import About from './View/layout/About/About'
 import Sale from './View/layout/Sale/Sale'
 import { SaleDetail } from './View/layout/SaleDetail/SaleDetail.tsx'
 import Projects from './View/layout/Projects/Projects'
+import { t } from './View/DesignSystem/token'
 
 function App() {
   return (
-    <div style={{ display: 'grid', gridTemplateRows: 'auto 1fr auto', minHeight: '100vh', backgroundColor: 'oklch(98.5% 0.005 250)' }}>
+    <div style={{ display: 'grid', gridTemplateRows: 'auto 1fr auto', minHeight: '100vh', backgroundColor: t.paper }}>
       <Header />
       <main>
         {/* Scroll offset compensates for fixed Header */}

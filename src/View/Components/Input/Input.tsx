@@ -1,6 +1,6 @@
-import { useState, useRef, useEffect, type ChangeEvent, type CSSProperties } from 'react'
+import { useState, useRef, useEffect, type ChangeEvent, type CSSProperties } from 'react';
 import { InputStyle } from './InputStyle';
-import { Colors } from '../../DesignSystem/Colors';
+import { t } from '../../DesignSystem/token';
 
 interface Inputprops {
   title?: string;
@@ -19,17 +19,27 @@ interface Inputprops {
   errorMessage?: string;
 }
 
-
-
-const Input = ({ title, titleStyle, placeholder, style, maxLength = 200, statusCountText,
-  multiline = false, wrapperStyle, value: externalValue, onChangeText,
-  showError, type = "text", errorMessage }: Inputprops) => {
-  const [countText, setCountText] = useState<string>(externalValue ?? "");
+const Input = ({
+  title,
+  titleStyle,
+  placeholder,
+  style,
+  maxLength = 200,
+  statusCountText,
+  multiline = false,
+  wrapperStyle,
+  value: externalValue,
+  onChangeText,
+  showError,
+  type = "text",
+  errorMessage,
+}: Inputprops) => {
+  const [internalText, setInternalText] = useState<string>(externalValue ?? "");
+  const countText = externalValue !== undefined ? externalValue : internalText;
   const [isFocused, setIsFocused] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Auto-resize textarea theo nội dung
   useEffect(() => {
     if (textareaRef.current) {
       textareaRef.current.style.height = 'auto';
@@ -37,31 +47,29 @@ const Input = ({ title, titleStyle, placeholder, style, maxLength = 200, statusC
     }
   }, [countText]);
 
-  // Sync external value changes
-  useEffect(() => {
-    setCountText(externalValue ?? "");
-  }, [externalValue]);
-
   const formatNumber = (n: number) => n.toLocaleString('en-US');
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const value = e.target.value;
     if (value.length <= maxLength) {
-      setCountText(value);
+      setInternalText(value);
       onChangeText?.(value);
     }
-  }
-  // Xác định màu sắc của status dựa trên độ dài
-  const isLimit = countText.length === maxLength;
+  };
 
+  const isLimit = countText.length === maxLength;
   const hasError = showError || !!errorMessage;
-  const borderBottomColor = isLimit
-    ? Colors.coral
-    : hasError
-      ? Colors.coral
-      : isFocused
-        ? Colors.cyan
-        : Colors.navyLight;
+  const borderColor = isLimit || hasError
+    ? t.danger
+    : isFocused
+      ? t.accent
+      : t.rule;
+
+  const focusRing = isFocused
+    ? hasError
+      ? `0 0 0 3px ${t.dangerLight}`
+      : `0 0 0 3px ${t.accentLight}`
+    : 'none';
 
   return (
     <div style={{ ...InputStyle.wrapper, ...wrapperStyle }}>
@@ -70,8 +78,9 @@ const Input = ({ title, titleStyle, placeholder, style, maxLength = 200, statusC
           htmlFor={title}
           style={{
             ...InputStyle.label,
-            ...titleStyle
-          }}>
+            ...titleStyle,
+          }}
+        >
           {title}
         </label>
       )}
@@ -87,11 +96,11 @@ const Input = ({ title, titleStyle, placeholder, style, maxLength = 200, statusC
           value={countText}
           rows={3}
           style={{
-            ...InputStyle.input,
+            ...InputStyle.input(borderColor),
             resize: "none",
             overflow: "hidden",
-            minHeight: "80px",
-            borderBottom: `1px solid ${borderBottomColor}`,
+            minHeight: "96px",
+            boxShadow: focusRing,
             ...style,
           }}
         />
@@ -106,29 +115,24 @@ const Input = ({ title, titleStyle, placeholder, style, maxLength = 200, statusC
           onBlur={() => setIsFocused(false)}
           value={countText}
           style={{
-            ...InputStyle.input,
-            borderBottom: `1px solid ${borderBottomColor}`,
+            ...InputStyle.input(borderColor),
+            boxShadow: focusRing,
             ...style,
           }}
         />
       )}
-      {hasError && (
-        <span style={{ color: Colors.coral, fontSize: '12px', marginTop: '4px', display: 'block' }}>
+      {hasError && errorMessage && (
+        <span style={InputStyle.errorText}>
           {errorMessage}
         </span>
       )}
       {statusCountText && maxLength && (
-        <div
-          style={{
-            ...InputStyle.statusStyle,
-            color: isLimit ? Colors.coral : Colors.textMuted,
-          }}>
+        <div style={InputStyle.statusStyle(isLimit)}>
           {formatNumber(countText.length)}/{formatNumber(maxLength)}
         </div>
       )}
     </div>
-  )
-}
+  );
+};
 
-
-export default Input
+export default Input;

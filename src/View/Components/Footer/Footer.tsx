@@ -1,47 +1,47 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { styles } from "./FooterStyle";
-
+import { useMediaQuery } from "../../../ViewModel/useMediaQuery";
 
 const links = [
-    { label: 'Email', href: 'mailto:t.huy030826@gmail.com' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/tan-huy-673408342/' },
-    { label: 'Instagram', href: 'https://www.instagram.com/t.huy0308/' },
-    { label: 'Github', href: 'https://github.com/Dinh-Le-Tan-Huy' },
-    { label: 'Facebook', href: 'https://www.facebook.com/HuyLe0326/' },
+    { label: 'Email', href: 'mailto:t.huy030826@gmail.com', external: false },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/tan-huy-673408342/', external: true },
+    { label: 'GitHub', href: 'https://github.com/Dinh-Le-Tan-Huy', external: true },
+    { label: 'Instagram', href: 'https://www.instagram.com/t.huy0308/', external: true },
+    { label: 'Facebook', href: 'https://www.facebook.com/HuyLe0326/', external: true },
 ];
 
 const Footer = () => {
-    const [windowWidth, setWindowWidth] = useState(window.innerWidth);
-
-    useEffect(() => {
-        const handleResize = () => setWindowWidth(window.innerWidth);
-        window.addEventListener('resize', handleResize);
-        return () => window.removeEventListener('resize', handleResize);
-    }, []);
-
-    const isMobile = windowWidth < 768;
+    const isMobile = useMediaQuery('(max-width: 768px)');
+    const [hovered, setHovered] = useState<string | null>(null);
 
     return (
         <footer style={styles.footer}>
-            <div style={isMobile ? styles.topRowMobile : styles.topRow}>
-                <h2 style={styles.name}>Huy Lê Developer</h2>
-                <div style={isMobile ? styles.linkListMobile : styles.linkList}>
-                    {links.map((link) => (
-                        <a
-                            key={link.label}
-                            href={link.href}
-                            style={styles.link}
-                            onMouseEnter={e => (e.currentTarget.style.opacity = '0.6')}
-                            onMouseLeave={e => (e.currentTarget.style.opacity = '1')}
-                        >
-                            {link.label}
-                        </a>
-                    ))}
+            <div style={styles.inner}>
+                <div style={styles.topRow(isMobile)}>
+                    <div style={styles.brandGroup}>
+                        <h2 style={styles.name}>Huy Lê</h2>
+                        <p style={styles.role}>Full-stack Web &amp; Mobile Developer</p>
+                    </div>
+                    <nav aria-label="Social links" style={styles.linkList(isMobile)}>
+                        {links.map((link) => (
+                            <a
+                                key={link.label}
+                                href={link.href}
+                                target={link.external ? '_blank' : undefined}
+                                rel={link.external ? 'noopener noreferrer' : undefined}
+                                style={styles.link(hovered === link.label)}
+                                onMouseEnter={() => setHovered(link.label)}
+                                onMouseLeave={() => setHovered(null)}
+                            >
+                                {link.label}
+                            </a>
+                        ))}
+                    </nav>
                 </div>
-            </div>
-            <hr style={styles.divider} />
-            <div style={isMobile ? styles.bottomRowMobile : styles.bottomRow}>
-                <p style={styles.copyright}>© All rights reserved.</p>
+                <hr style={styles.divider} />
+                <div style={styles.bottomRow}>
+                    <p style={styles.copyright}>© {new Date().getFullYear()} Huy Lê. All rights reserved.</p>
+                </div>
             </div>
         </footer>
     );

@@ -1,18 +1,18 @@
-:root {
-  --text: oklch(42% 0.012 255);
-  --text-h: oklch(14% 0.015 260);
-  --bg: oklch(98.5% 0.005 250);
-  --border: oklch(90% 0.01 250);
-  --code-bg: oklch(95% 0.008 250);
-  --accent: oklch(52% 0.18 265);
-  --accent-bg: oklch(52% 0.18 265 / 0.08);
-  --accent-border: oklch(52% 0.18 265 / 0.25);
-  --social-bg: oklch(96.5% 0.008 250);
-  --shadow:
-    oklch(0% 0 0 / 0.06) 0 4px 12px, oklch(0% 0 0 / 0.04) 0 1px 3px;
 
-  --sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --heading: 'Inter', system-ui, -apple-system, sans-serif;
+:root {
+  --text: oklch(48% 0.007 80);
+  --text-h: oklch(20% 0.006 80);
+  --bg: oklch(98.2% 0.004 80);
+  --border: oklch(90.5% 0.008 80);
+  --code-bg: oklch(95.4% 0.006 80);
+  --accent: oklch(49% 0.19 262);
+  --accent-bg: oklch(49% 0.19 262 / 0.08);
+  --accent-border: oklch(49% 0.19 262 / 0.22);
+  --social-bg: oklch(95.4% 0.006 80);
+  --shadow: 0 4px 20px oklch(20% 0.006 80 / 0.05);
+
+  --sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --heading: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
 
   font: 18px/145% var(--sans);
@@ -29,8 +29,6 @@
     font-size: 16px;
   }
 }
-
-
 
 #root {
   width: 100%;
@@ -79,15 +77,11 @@ p {
   margin: 0;
 }
 
-code,
-.counter {
+code {
   font-family: var(--mono);
   display: inline-flex;
   border-radius: 4px;
   color: var(--text-h);
-}
-
-code {
   font-size: 15px;
   line-height: 135%;
   padding: 4px 8px;

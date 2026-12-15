@@ -1,5 +1,6 @@
 import { type CSSProperties, useState, useEffect, useCallback } from 'react';
 import { styles } from './CardItemStyle';
+import { t } from '../../DesignSystem/token';
 
 interface CardItemProps {
     title: string;
@@ -187,13 +188,13 @@ const CardItem = ({
         return (
             <div style={{ ...styles.noteContainer, ...containerStyle }}>
                 {/* Icon trang trí góc trên bên phải */}
-                <div style={styles.noteTopRightIcon}>
+                <div style={styles.noteTopRightIcon} aria-hidden="true">
                     <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="18" cy="18" r="18" fill="rgba(0,216,255,0.08)" />
-                        <rect x="9" y="10" width="14" height="16" rx="2" stroke="rgba(0,216,255,0.4)" strokeWidth="1.5" fill="none" />
-                        <path d="M12 14h8M12 17h8M12 20h5" stroke="rgba(0,216,255,0.4)" strokeWidth="1.5" strokeLinecap="round" />
-                        <circle cx="27" cy="9" r="5" fill="rgba(0,216,255,0.15)" stroke="rgba(0,216,255,0.5)" strokeWidth="1" />
-                        <path d="M25 9l1.5 1.5L29 7" stroke="#00d8ff" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                        <circle cx="18" cy="18" r="18" fill={t.paperCard} />
+                        <rect x="9" y="10" width="14" height="16" rx="2" stroke={t.inkMuted} strokeWidth="1.5" fill="none" />
+                        <path d="M12 14h8M12 17h8M12 20h5" stroke={t.inkMuted} strokeWidth="1.5" strokeLinecap="round" />
+                        <circle cx="27" cy="9" r="5" fill={t.paperSubtle} stroke={t.inkMuted} strokeWidth="1" />
+                        <path d="M25 9l1.5 1.5L29 7" stroke={t.inkMid} strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                 </div>
 
@@ -216,8 +217,8 @@ const CardItem = ({
                         {responsibilities.map((item, index) => (
                             <div key={index} style={styles.noteResponsibilityItem}>
                                 <span style={styles.noteListIcon}>
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" stroke="rgba(0,216,255,0.6)" strokeWidth="1.5" strokeLinejoin="round" />
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" stroke={t.accent} strokeWidth="1.5" strokeLinejoin="round" />
                                     </svg>
                                 </span>
                                 <p style={styles.noteItemText}>{item}</p>
@@ -251,36 +252,20 @@ const CardItem = ({
 
                 {onActionClick && (
                     <button
+                        type="button"
                         onClick={onActionClick}
-                        style={{
-                            marginTop: '16px',
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '6px',
-                            padding: '6px 14px',
-                            borderRadius: '8px',
-                            backgroundColor: 'rgba(0, 216, 255, 0.08)',
-                            border: '1px solid rgba(0, 216, 255, 0.2)',
-                            color: '#00d8ff',
-                            fontSize: '12px',
-                            fontWeight: 600,
-                            cursor: 'pointer',
-                            transition: 'all 0.2s ease',
-                            width: 'fit-content',
-                        }}
+                        style={styles.actionBtn}
                         onMouseEnter={(e) => {
-                            e.currentTarget.style.backgroundColor = 'rgba(0, 216, 255, 0.15)';
-                            e.currentTarget.style.borderColor = 'rgba(0, 216, 255, 0.4)';
-                            e.currentTarget.style.boxShadow = '0 0 12px rgba(0, 216, 255, 0.15)';
+                            e.currentTarget.style.backgroundColor = t.paperHover;
+                            e.currentTarget.style.borderColor = t.inkMuted;
                         }}
                         onMouseLeave={(e) => {
-                            e.currentTarget.style.backgroundColor = 'rgba(0, 216, 255, 0.08)';
-                            e.currentTarget.style.borderColor = 'rgba(0, 216, 255, 0.2)';
-                            e.currentTarget.style.boxShadow = 'none';
+                            e.currentTarget.style.backgroundColor = t.paperSubtle;
+                            e.currentTarget.style.borderColor = t.rule;
                         }}
                     >
                         <span>Send Detail</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                             <line x1="5" y1="12" x2="19" y2="12" />
                             <polyline points="12 5 19 12 12 19" />
                         </svg>

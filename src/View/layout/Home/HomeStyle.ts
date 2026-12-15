@@ -1,369 +1,351 @@
-/* Hallmark · redesign · pre-emit critique: P5 H5 E5 S5 R5 V4
- * genre: modern-minimal · macrostructure: Long Document / Workbench
- * theme: custom-tuned "Refined Slate" (light-mode, single indigo accent)
- * audience: senior hiring managers / tech leads
- * use: demonstrate Full-stack JS/TS engineering depth → drive contact
- * tone: utilitarian · technical-austere
- */
+import type { CSSProperties } from 'react';
+import { t } from '../../DesignSystem/token';
+import { spacing } from '../../DesignSystem/Spacing';
+import { radius } from '../../DesignSystem/Radius';
+import { typography } from '../../DesignSystem/Typography';
 
-import { type CSSProperties } from 'react';
-
-
-export const tokens = {
-    // Paper scale (light mode)
-    paper: 'oklch(98.5% 0.005 250)',   // near-white, barely-cool tint
-    paperSubtle: 'oklch(96.5% 0.008 250)',   // slightly recessed surface
-    paperCard: 'oklch(100% 0 0)',          // pure white card surface
-
-    // Ink scale
-    ink: 'oklch(14% 0.015 260)',     // near-black primary text
-    inkMid: 'oklch(42% 0.012 255)',     // secondary text
-    inkMuted: 'oklch(66% 0.008 255)',     // muted / meta text
-
-    // Accent — single restrained indigo
-    accent: 'oklch(52% 0.18 265)',      // indigo
-    accentLight: 'oklch(52% 0.18 265 / 0.08)',  // tinted bg
-    accentMid: 'oklch(52% 0.18 265 / 0.20)',  // border
-
-    // Rule & border
-    rule: 'oklch(90% 0.01 250)',      // hairline separator
-    ruleDark: 'oklch(84% 0.012 250)',     // slightly heavier border
-
-    // Shadow
-    shadow: '0 2px 12px oklch(0% 0 0 / 0.06)',
-    shadowMd: '0 4px 24px oklch(0% 0 0 / 0.08)',
-
-    // Typography
-    fontSans: "'Inter', system-ui, -apple-system, sans-serif",
-    fontMono: "'ui-monospace', 'Cascadia Code', 'Consolas', monospace",
-} as const;
-
-// ─── Reusable section wrapper ─────────────────────────────────────────────────
-export const sectionWrapper: CSSProperties = {
-    width: '100%',
-    maxWidth: '960px',
-    margin: '0 auto',
-    padding: 'clamp(72px, 10vw, 112px) clamp(20px, 5vw, 40px)',
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'flex-start',
-    textAlign: 'left',
-};
-
-// ─── Section label (replaces pill badge — lean left-accent style) ─────────────
-export const sectionBadge: CSSProperties = {
-    display: 'flex',
-    width: 'fit-content',
-    alignItems: 'center',
-    gap: '10px',
-    paddingLeft: '12px',
-    borderLeft: `3px solid ${tokens.accent}`,
-    color: tokens.accent,
-    fontSize: '16px',
-    fontWeight: 700,
-    letterSpacing: '0.14em',
-    textTransform: 'uppercase',
-    marginBottom: '16px',
-    fontFamily: tokens.fontMono,
-};
-
-// ─── Section title ────────────────────────────────────────────────────────────
-export const sectionTitle: CSSProperties = {
-    fontSize: 'clamp(1.6rem, 3.5vw, 2.1rem)',
-    fontWeight: 700,
-    color: tokens.ink,
-    margin: 0,
-    letterSpacing: '-0.025em',
-    lineHeight: 1.2,
-    fontStyle: 'normal',
-};
-
-// ─── Section divider (hairline rule) ─────────────────────────────────────────
-export const sectionDivider: CSSProperties = {
-    width: '100%',
-    height: '1px',
-    backgroundColor: tokens.rule,
-    border: 'none',
-    margin: '32px 0 48px 0',
-};
-
-// ─── Main page styles ─────────────────────────────────────────────────────────
 export const styles = {
-
-    mainContainer: {
-        marginTop: '80px',
-        minHeight: '100vh',
-        backgroundColor: tokens.paper,
-        color: tokens.ink,
-        fontFamily: tokens.fontSans,
-        overflowX: 'hidden' as const,
-    } as CSSProperties,
-
-    // ── Hero / Summary ────────────────────────────────────────────────────────
-    summaryContainer: {
+    page: {
         width: '100%',
-        maxWidth: '960px',
-        margin: '0 auto',
-        padding: 'clamp(72px, 10vw, 120px) clamp(20px, 5vw, 40px) clamp(64px, 8vw, 100px)',
-        marginBottom: 0,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'flex-start',
-        textAlign: 'left',
+        maxWidth: t.containerMax,
+        marginLeft: 'auto',
+        marginRight: 'auto',
+        paddingTop: 'clamp(112px, 12vw, 152px)',
+        paddingLeft: 'clamp(20px, 5vw, 40px)',
+        paddingRight: 'clamp(20px, 5vw, 40px)',
+        paddingBottom: spacing.bottom,
+        color: t.ink,
+        fontFamily: t.fontSans,
+        boxSizing: 'border-box',
     } as CSSProperties,
 
-    greetingTag: {
+    // ── Hero ──────────────────────────────────────────────────────────────────
+    hero: {
+        paddingBottom: spacing.xxxl,
+        borderBottom: `1px solid ${t.rule}`,
+    } as CSSProperties,
+
+    eyebrow: {
         display: 'inline-flex',
         alignItems: 'center',
-        gap: '8px',
-        padding: '4px 12px 4px 4px',
-        borderRadius: '4px',
-        backgroundColor: tokens.accentLight,
-        border: `1px solid ${tokens.accentMid}`,
-        color: tokens.accent,
-        fontSize: '11.5px',
-        fontWeight: 600,
-        letterSpacing: '0.08em',
-        textTransform: 'uppercase' as const,
-        marginBottom: '4px',
-        fontFamily: tokens.fontMono,
+        gap: spacing.sm,
+        margin: spacing.none,
+        marginBottom: spacing.lg,
+        fontSize: '14px',
+        fontWeight: 500,
+        color: t.inkMid,
+        fontFamily: t.fontSans,
     } as CSSProperties,
 
-    greetingDot: {
-        width: '6px',
-        height: '6px',
-        borderRadius: '50%',
-        backgroundColor: tokens.accent,
+    liveDot: {
+        width: '8px',
+        height: '8px',
+        borderRadius: radius.circle,
+        backgroundColor: t.success,
         flexShrink: 0,
-        marginLeft: '6px',
     } as CSSProperties,
 
-    greetingTitle: {
-        fontSize: 'clamp(2.6rem, 6vw, 4rem)',
-        fontWeight: 800,
-        lineHeight: 1.08,
-        letterSpacing: '-0.035em',
-        margin: '0 0 12px 0',
-        color: tokens.ink,
+    heroTitle: {
+        margin: spacing.none,
+        fontFamily: t.fontSans,
+        fontSize: 'clamp(36px, 5.4vw, 56px)',
+        fontWeight: 600,
         fontStyle: 'normal',
-        overflowWrap: 'anywhere' as const,
+        lineHeight: 1.08,
+        letterSpacing: '-0.03em',
+        color: t.ink,
+        maxWidth: '22ch',
+        overflowWrap: 'anywhere',
         minWidth: 0,
     } as CSSProperties,
 
-    highlightText: {
-        color: tokens.accent,
+    headlineLead: {
+        color: t.ink,
     } as CSSProperties,
 
-    // Hero role tagline (static line below h1)
-    heroTagline: {
-        fontSize: 'clamp(0.9rem, 1.6vw, 1rem)',
-        lineHeight: 1.6,
-        color: tokens.inkMid,
-        margin: '0 0 28px 0',
-        fontFamily: tokens.fontMono,
-        display: 'flex',
-        flexWrap: 'wrap' as const,
-        gap: '6px 0',
+    headlineMuted: {
+        color: t.inkMid,
     } as CSSProperties,
 
-    heroTaglineSeparator: {
-        color: tokens.inkMuted,
-        margin: '0 10px',
-    } as CSSProperties,
-
-    summaryDescription: {
-        fontSize: 'clamp(0.95rem, 1.8vw, 1.05rem)',
-        lineHeight: 1.8,
-        color: tokens.inkMid,
-        margin: '0 0 40px 0',
-        maxWidth: '860px',
+    summary: {
+        ...typography.body1,
+        fontWeight: 400,
+        fontSize: '17px',
+        lineHeight: 1.65,
+        color: t.inkMid,
+        maxWidth: '58ch',
+        margin: spacing.none,
+        marginTop: spacing.lg,
     } as CSSProperties,
 
     heroCtas: {
         display: 'flex',
+        flexWrap: 'wrap',
         alignItems: 'center',
-        gap: '20px',
-        flexWrap: 'wrap' as const,
+        gap: spacing.md,
+        marginTop: spacing.xl,
     } as CSSProperties,
 
-    // Primary CTA: solid dark-ink fill — no gradient, no glow
-    heroBtnPrimary: {
+    primaryBtn: (hovered: boolean): CSSProperties => ({
         display: 'inline-flex',
         alignItems: 'center',
-        gap: '8px',
-        padding: '11px 26px',
-        borderRadius: '6px',
-        backgroundColor: tokens.ink,
-        color: tokens.paper,
-        fontWeight: 600,
-        fontSize: '13.5px',
-        border: 'none',
-        cursor: 'pointer',
+        justifyContent: 'center',
+        gap: spacing.sm,
+        paddingTop: '12px',
+        paddingBottom: '12px',
+        paddingLeft: spacing.lg,
+        paddingRight: spacing.lg,
+        borderRadius: radius.pill,
+        backgroundColor: hovered ? t.inkSoft : t.ink,
+        color: t.paper,
+        fontSize: '14.5px',
+        fontWeight: 500,
+        fontFamily: t.fontSans,
         textDecoration: 'none',
-        letterSpacing: '0.01em',
         transition: 'background-color 0.2s ease, transform 0.15s ease',
-        fontFamily: tokens.fontSans,
+    }),
+
+    secondaryBtn: (hovered: boolean): CSSProperties => ({
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: spacing.sm,
+        paddingTop: '12px',
+        paddingBottom: '12px',
+        paddingLeft: spacing.lg,
+        paddingRight: spacing.lg,
+        borderRadius: radius.pill,
+        backgroundColor: hovered ? t.paperHover : t.paperSubtle,
+        border: `1px solid ${t.rule}`,
+        color: t.ink,
+        fontSize: '14.5px',
+        fontWeight: 500,
+        fontFamily: t.fontSans,
+        textDecoration: 'none',
+        transition: 'background-color 0.2s ease',
+    }),
+
+    // ── Shared Section ────────────────────────────────────────────────────────
+    section: {
+        marginTop: 'clamp(56px, 8vw, 88px)',
     } as CSSProperties,
 
-    heroLocation: {
+    sectionHeader: {
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'flex-end',
+        flexWrap: 'wrap',
+        rowGap: spacing.sm,
+        columnGap: spacing.md,
+        marginBottom: spacing.xl,
+    } as CSSProperties,
+
+    sectionTitle: {
+        margin: spacing.none,
+        fontFamily: t.fontSans,
+        fontSize: 'clamp(24px, 3vw, 32px)',
+        fontWeight: 600,
+        fontStyle: 'normal',
+        lineHeight: 1.2,
+        letterSpacing: '-0.02em',
+        color: t.ink,
+    } as CSSProperties,
+
+    sectionSubtitle: {
+        margin: spacing.none,
+        marginTop: spacing.xs,
+        fontSize: '15px',
+        lineHeight: 1.55,
+        color: t.inkMid,
+    } as CSSProperties,
+
+    sectionLink: (hovered: boolean): CSSProperties => ({
         display: 'inline-flex',
         alignItems: 'center',
         gap: '6px',
-        fontSize: '13px',
-        color: tokens.inkMuted,
-        fontFamily: tokens.fontMono,
-    } as CSSProperties,
-
-    // ── Tech-stack tag row (hero section) ─────────────────────────────────────
-    techStackRow: {
-        display: 'flex',
-        flexWrap: 'wrap' as const,
-        gap: '8px',
-        marginBottom: '36px',
-    } as CSSProperties,
-
-    techTag: {
-        display: 'inline-flex',
-        alignItems: 'center',
-        padding: '3px 10px',
-        borderRadius: '4px',
-        backgroundColor: tokens.paperSubtle,
-        border: `1px solid ${tokens.rule}`,
-        color: tokens.inkMid,
-        fontSize: '11.5px',
+        fontSize: '14.5px',
         fontWeight: 500,
-        fontFamily: tokens.fontMono,
-        letterSpacing: '0.02em',
-        whiteSpace: 'nowrap' as const,
-    } as CSSProperties,
+        color: hovered ? t.ink : t.accent,
+        textDecoration: 'none',
+        transition: 'color 0.2s ease',
+        whiteSpace: 'nowrap',
+    }),
 
-    // ── Section containers ────────────────────────────────────────────────────
-    educationSection: {
-        ...sectionWrapper,
-        paddingTop: 'clamp(64px, 8vw, 96px)',
-    } as CSSProperties,
-
-    skillsSection: {
-        ...sectionWrapper,
-        paddingTop: 0,
-        marginTop: 0,
-    } as CSSProperties,
-
-    experiencesSection: {
-        ...sectionWrapper,
-        paddingTop: 0,
-        marginTop: 0,
-    } as CSSProperties,
-
-    faqSection: {
-        ...sectionWrapper,
-        paddingTop: 0,
-        marginTop: 0,
-        paddingBottom: 'clamp(80px, 10vw, 120px)',
-    } as CSSProperties,
-
-    // ── Skills tag-cloud layout ───────────────────────────────────────────────
-    skillsGrid: {
-        display: 'flex',
-        flexDirection: 'column' as const,
-        gap: '12px',
-        width: '100%',
-    } as CSSProperties,
-
-    skillRow: {
+    // ── Featured Work ─────────────────────────────────────────────────────────
+    grid3: (isMobile: boolean): CSSProperties => ({
         display: 'grid',
-        gridTemplateColumns: 'minmax(0, 160px) 1fr',
-        gap: '16px 32px',
+        gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, minmax(0, 1fr))',
+        gap: spacing.lg,
+        width: '100%',
+    }),
+
+    featuredCard: (hovered: boolean): CSSProperties => ({
+        display: 'flex',
+        flexDirection: 'column',
+        borderRadius: radius.section,
+        backgroundColor: hovered ? t.paperHover : t.paperSubtle,
+        border: `1px solid ${hovered ? t.inkMuted : t.rule}`,
+        overflow: 'hidden',
+        textDecoration: 'none',
+        color: 'inherit',
+        transition: 'background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease',
+        transform: hovered ? 'translateY(-2px)' : 'none',
+        minWidth: 0,
+    }),
+
+    featuredMedia: {
+        width: '100%',
+        aspectRatio: '16 / 10',
+        backgroundColor: t.paperCard,
+        borderBottom: `1px solid ${t.rule}`,
+        overflow: 'hidden',
+    } as CSSProperties,
+
+    featuredImg: {
+        width: '100%',
+        height: '100%',
+        objectFit: 'cover',
+        objectPosition: 'top center',
+        display: 'block',
+    } as CSSProperties,
+
+    featuredBody: {
+        padding: spacing.lg,
+        display: 'flex',
+        flexDirection: 'column',
+        flex: 1,
+        justifyContent: 'space-between',
+        gap: spacing.md,
+    } as CSSProperties,
+
+    featuredName: {
+        margin: spacing.none,
+        fontSize: '17px',
+        fontWeight: 600,
+        lineHeight: 1.3,
+        color: t.ink,
+    } as CSSProperties,
+
+    featuredRole: {
+        margin: spacing.none,
+        marginTop: spacing.xs,
+        fontSize: '13.5px',
+        lineHeight: 1.5,
+        color: t.inkMid,
+    } as CSSProperties,
+
+    featuredFooter: {
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: spacing.sm,
+        paddingTop: spacing.sm,
+        borderTop: `1px solid ${t.rule}`,
+    } as CSSProperties,
+
+    featuredDomain: {
+        fontFamily: t.fontMono,
+        fontSize: '12px',
+        color: t.inkMuted,
+        overflow: 'hidden',
+        textOverflow: 'ellipsis',
+        whiteSpace: 'nowrap',
+    } as CSSProperties,
+
+    featuredArrow: (hovered: boolean): CSSProperties => ({
+        fontSize: '14px',
+        color: hovered ? t.accent : t.inkMid,
+        transition: 'color 0.2s ease, transform 0.2s ease',
+        transform: hovered ? 'translate(2px, -2px)' : 'none',
+        flexShrink: 0,
+    }),
+
+    // ── Capabilities ──────────────────────────────────────────────────────────
+    capabilityTile: {
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'space-between',
+        gap: spacing.lg,
+        padding: spacing.xl,
+        borderRadius: radius.section,
+        backgroundColor: t.paperSubtle,
+        border: `1px solid ${t.rule}`,
+        minWidth: 0,
+    } as CSSProperties,
+
+    capabilityTitle: {
+        margin: spacing.none,
+        fontSize: '19px',
+        fontWeight: 600,
+        color: t.ink,
+        letterSpacing: '-0.015em',
+    } as CSSProperties,
+
+    capabilityDesc: {
+        margin: spacing.none,
+        marginTop: spacing.sm,
+        fontSize: '14.5px',
+        lineHeight: 1.65,
+        color: t.inkMid,
+    } as CSSProperties,
+
+    capabilityStack: {
+        margin: spacing.none,
+        paddingTop: spacing.md,
+        borderTop: `1px solid ${t.rule}`,
+        fontFamily: t.fontMono,
+        fontSize: '12px',
+        lineHeight: 1.5,
+        color: t.inkMuted,
+    } as CSSProperties,
+
+    // ── Closing CTA ───────────────────────────────────────────────────────────
+    closingBox: (isMobile: boolean): CSSProperties => ({
+        marginTop: 'clamp(56px, 8vw, 88px)',
+        paddingTop: isMobile ? spacing.xl : spacing.xxl,
+        paddingBottom: isMobile ? spacing.xl : spacing.xxl,
+        paddingLeft: isMobile ? spacing.lg : spacing.xxl,
+        paddingRight: isMobile ? spacing.lg : spacing.xxl,
+        borderRadius: radius.section,
+        backgroundColor: t.paperSubtle,
+        border: `1px solid ${t.rule}`,
+        display: 'flex',
+        flexDirection: 'column',
         alignItems: 'flex-start',
+        gap: spacing.md,
+    }),
+
+    closingTitle: {
+        margin: spacing.none,
+        fontSize: 'clamp(24px, 3.2vw, 32px)',
+        fontWeight: 600,
+        fontStyle: 'normal',
+        lineHeight: 1.2,
+        letterSpacing: '-0.02em',
+        color: t.ink,
     } as CSSProperties,
 
-    skillRowMobile: {
-        display: 'grid',
-        gridTemplateColumns: '1fr',
-        gap: '8px',
+    closingSubtitle: {
+        margin: spacing.none,
+        fontSize: '16px',
+        lineHeight: 1.6,
+        color: t.inkMid,
+        maxWidth: '52ch',
     } as CSSProperties,
 
-    skillLabel: {
-        fontSize: '12px',
-        fontWeight: 700,
-        color: tokens.inkMid,
-        letterSpacing: '0.1em',
-        textTransform: 'uppercase' as const,
-        paddingTop: '4px',
-        fontFamily: tokens.fontMono,
-    } as CSSProperties,
-
-    skillTagRow: {
+    closingActions: {
         display: 'flex',
-        flexWrap: 'wrap' as const,
-        gap: '7px',
-    } as CSSProperties,
-
-    skillTag: {
-        display: 'inline-flex',
+        flexWrap: 'wrap',
         alignItems: 'center',
-        padding: '4px 10px',
-        borderRadius: '4px',
-        backgroundColor: tokens.paperSubtle,
-        border: `1px solid ${tokens.ruleDark}`,
-        color: tokens.inkMid,
-        fontSize: '12px',
+        gap: spacing.lg,
+        marginTop: spacing.sm,
+    } as CSSProperties,
+
+    textLink: (hovered: boolean): CSSProperties => ({
+        fontSize: '14.5px',
         fontWeight: 500,
-        fontFamily: tokens.fontMono,
-        whiteSpace: 'nowrap' as const,
-        transition: 'border-color 0.18s ease, color 0.18s ease',
-    } as CSSProperties,
-
-    // ── Experience grid ───────────────────────────────────────────────────────
-    experiencesInner: {
-        width: '100%',
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))',
-        gap: '24px',
-    } as CSSProperties,
-
-    // ── FAQ container ─────────────────────────────────────────────────────────
-    faqContainer: {
-        width: '100%',
-        maxWidth: '900px',
-        display: 'flex',
-        flexDirection: 'column' as const,
-        gap: '4px',
-    } as CSSProperties,
-
-    // ── Legacy grid keys (kept to avoid breaking old refs) ───────────────────
-    skillsGridMobile: {
-        display: 'flex',
-        flexDirection: 'column' as const,
-        gap: '16px',
-        width: '100%',
-    } as CSSProperties,
-
-    skillsGridDesktop: {
-        display: 'flex',
-        flexWrap: 'wrap' as const,
-        gap: '16px',
-        width: '100%',
-    } as CSSProperties,
-
-    skillsTitle: {
-        fontSize: 'clamp(1.4rem, 3vw, 1.8rem)',
-        fontWeight: 700,
-        color: tokens.ink,
-        margin: '0 0 12px 0',
-    } as CSSProperties,
-
-    experiencesTitle: {
-        fontSize: 'clamp(1.4rem, 3vw, 1.8rem)',
-        fontWeight: 700,
-        color: tokens.ink,
-        margin: '0 0 12px 0',
-    } as CSSProperties,
-
-    faqTitle: {
-        fontSize: 'clamp(1.4rem, 3vw, 1.8rem)',
-        fontWeight: 700,
-        color: tokens.ink,
-        margin: '0 0 12px 0',
-    } as CSSProperties,
+        color: hovered ? t.ink : t.inkMid,
+        textDecoration: 'none',
+        transition: 'color 0.2s ease',
+    }),
 };
